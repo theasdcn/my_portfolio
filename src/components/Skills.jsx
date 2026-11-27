@@ -9,7 +9,6 @@ const TECH_GROUPS = [
     items: [
       { id: 'react-native', name: 'react-native', label: 'React Native' },
       { id: 'react', name: 'react', label: 'React (Vite)' },
-      { id: 'nextjs', name: 'nextjs', label: 'Next.js' },
       { id: 'tailwind', name: 'tailwind', label: 'Tailwind CSS' },
       { id: 'javascript', name: 'javascript', label: 'JavaScript' },
       { id: 'html5', name: 'html5', label: 'HTML5' },
