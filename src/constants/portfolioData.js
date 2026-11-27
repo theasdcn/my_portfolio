@@ -19,7 +19,7 @@ export const DESIGNER_INFO = {
 
   stats: [
     { number: "4+", label: "Academic Projects" },
-    { number: "12", label: "Certifications" },
+    { number: "15", label: "Certifications" },
     { number: "2+", label: "Years Coding" },
     { number: "100%", label: "Passion & Drive" }
   ],
@@ -182,6 +182,45 @@ export const SKILLS_CATEGORIES = [
 ];
 
 export const CERTIFICATIONS_DATA = [
+  {
+    id: 13,
+    title: "IT Specialist - HTML and CSS",
+    issuer: "Certiport, a Pearson VUE business",
+    issuerCode: "CERTIPORT",
+    date: "November 2026",
+    credentialId: "aa0ec00c-a17c-421c-8f51-88b7a4f857e4",
+    badgeColor: "#E34F26",
+    sealType: "gold",
+    verificationUrl: "https://www.credly.com/badges/aa0ec00c-a17c-421c-8f51-88b7a4f857e4",
+    description: "Validates core proficiency in structuring semantic webpages using HTML5 elements and creating responsive layouts and visual styling with CSS.",
+    competencies: ["HTML5", "CSS", "Semantic Markup", "Responsive Layouts", "Web Styling"]
+  },
+  {
+    id: 14,
+    title: "IT Specialist - JavaScript",
+    issuer: "Certiport, a Pearson VUE business",
+    issuerCode: "CERTIPORT",
+    date: "November 2026",
+    credentialId: "77cefe66-51da-40ab-b171-e44a8d6b43c4",
+    badgeColor: "#F59E0B",
+    sealType: "gold",
+    verificationUrl: "https://www.credly.com/badges/77cefe66-51da-40ab-b171-e44a8d6b43c4",
+    description: "Validates core proficiency in recognizing, writing, and debugging JavaScript code to logically solve problems, interact with the DOM, and build dynamic web experiences.",
+    competencies: ["JavaScript", "Control Flow & Functions", "DOM Interaction", "Debugging & Logic", "Web Scripting"]
+  },
+  {
+    id: 15,
+    title: "Microsoft Certified: Azure AI Fundamentals",
+    issuer: "Microsoft",
+    issuerCode: "MICROSOFT",
+    date: "November 2026",
+    credentialId: "b665589d-51de-4919-b851-6d227260d211",
+    badgeColor: "#0078D4",
+    sealType: "gold",
+    verificationUrl: "https://www.credly.com/badges/b665589d-51de-4919-b851-6d227260d211",
+    description: "Recognizes foundational knowledge of artificial intelligence concepts and Microsoft Azure AI services for developing cloud-based AI solutions.",
+    competencies: ["Artificial Intelligence (AI)", "Azure AI Foundry", "Generative AI", "Machine Learning (ML)", "Natural Language Processing (NLP)"]
+  },
   {
     id: 1,
     title: "DevNet Associate",
