@@ -372,6 +372,62 @@ export function TechIcon({ name, className = "tech-svg-icon" }) {
           <path d="M12 2L2 12l10 10 10-10L12 2zm0 3.5l6.5 6.5L12 18.5 5.5 12 12 5.5z" fill="#00C7B7"/>
         </svg>
       );
+    case 'word':
+    case 'msword':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <rect x="7" y="3" width="14" height="18" rx="2" fill="#41A5EE"/>
+          <rect x="7" y="7.5" width="14" height="4.5" fill="#2B7CD3"/>
+          <rect x="7" y="12" width="14" height="4.5" fill="#185ABD"/>
+          <path d="M7 16.5h14V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2.5z" fill="#103F91"/>
+          <rect x="2" y="6.5" width="11" height="11" rx="2" fill="#185ABD"/>
+          <text x="7.5" y="15" fill="#FFFFFF" fontSize="8.5" fontWeight="900" textAnchor="middle" fontFamily="sans-serif">W</text>
+        </svg>
+      );
+    case 'powerpoint':
+    case 'ppt':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <circle cx="13.5" cy="12" r="8.5" fill="#ED6C47"/>
+          <path d="M13.5 3.5A8.5 8.5 0 0 1 22 12h-8.5V3.5z" fill="#FF8F6B"/>
+          <path d="M13.5 12H22a8.5 8.5 0 0 1-8.5 8.5V12z" fill="#D35230"/>
+          <rect x="2" y="6.5" width="11" height="11" rx="2" fill="#C43E1C"/>
+          <text x="7.5" y="15" fill="#FFFFFF" fontSize="8.5" fontWeight="900" textAnchor="middle" fontFamily="sans-serif">P</text>
+        </svg>
+      );
+    case 'excel':
+    case 'msexcel':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <rect x="7" y="3" width="14" height="18" rx="2" fill="#33C481"/>
+          <rect x="14" y="3" width="7" height="6" rx="1" fill="#21A366"/>
+          <rect x="7" y="9" width="7" height="6" fill="#21A366"/>
+          <rect x="14" y="9" width="7" height="6" fill="#107C41"/>
+          <path d="M7 15h14v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-4z" fill="#185C37"/>
+          <rect x="2" y="6.5" width="11" height="11" rx="2" fill="#107C41"/>
+          <text x="7.5" y="15" fill="#FFFFFF" fontSize="8.5" fontWeight="900" textAnchor="middle" fontFamily="sans-serif">X</text>
+        </svg>
+      );
+    case 'googledocs':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#4285F4"/>
+          <path d="M14 2v5h5l-5-5z" fill="#A1C2FA"/>
+          <rect x="7.5" y="10.5" width="9" height="1.5" rx="0.75" fill="#FFFFFF"/>
+          <rect x="7.5" y="13.5" width="9" height="1.5" rx="0.75" fill="#FFFFFF"/>
+          <rect x="7.5" y="16.5" width="6" height="1.5" rx="0.75" fill="#FFFFFF"/>
+        </svg>
+      );
+    case 'googlesheets':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#0F9D58"/>
+          <path d="M14 2v5h5l-5-5z" fill="#87CEAC"/>
+          <rect x="7.5" y="10.5" width="9" height="7" rx="0.75" stroke="#FFFFFF" strokeWidth="1.4"/>
+          <line x1="7.5" y1="14" x2="16.5" y2="14" stroke="#FFFFFF" strokeWidth="1.2"/>
+          <line x1="11.5" y1="10.5" x2="11.5" y2="17.5" stroke="#FFFFFF" strokeWidth="1.2"/>
+        </svg>
+      );
     default:
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none">

@@ -53,6 +53,16 @@ const TECH_GROUPS = [
       { id: 'canva', name: 'canva', label: 'Canva' },
       { id: 'capcut', name: 'capcut', label: 'CapCut' },
     ]
+  },
+  {
+    category: 'PRODUCTIVITY & OFFICE',
+    items: [
+      { id: 'msword', name: 'word', label: 'Microsoft Word' },
+      { id: 'mspowerpoint', name: 'powerpoint', label: 'Microsoft PowerPoint' },
+      { id: 'msexcel', name: 'excel', label: 'Microsoft Excel' },
+      { id: 'googledocs', name: 'googledocs', label: 'Google Docs' },
+      { id: 'googlesheets', name: 'googlesheets', label: 'Google Sheets' },
+    ]
   }
 ];
 
