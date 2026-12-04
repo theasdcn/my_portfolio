@@ -107,7 +107,7 @@ export const PROJECTS_DATA = [
     liveUrl: "https://teddiursa-airlines.onrender.com",
     githubUrl: "https://github.com/briee1w/teddiursa-airlines",
     client: "Space Tourism & Flight Booking Platform",
-    tags: ["PHP 8", "PostgreSQL", "MongoDB", "Docker", "JavaScript (ES6+)", "HTML5/CSS3", "RESTful Handlers"],
+    tags: ["PHP 8", "CodeIgniter", "PostgreSQL", "MongoDB", "Docker", "JavaScript (ES6+)", "HTML5/CSS3", "RESTful Handlers"],
     features: [
       "End-to-End Intergalactic Flight Booking & Dynamic Fare Calculation",
       "Automated Passenger Boarding Pass & Ticket Generation",
