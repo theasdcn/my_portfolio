@@ -47,13 +47,13 @@ export function HomeScreen({ onNavigateToCertifications }) {
         {/* 5. CERTIFICATIONS */}
         <Certifications onViewAll={onNavigateToCertifications} />
 
-        {/* 6. EXPERIENCE */}
-        <Experience />
-
-        {/* 7. PROJECTS */}
+        {/* 6. PROJECTS */}
         <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
 
-        {/* 7. BEYOND THE CODE: interests and fun fact */}
+        {/* 7. EXPERIENCE */}
+        <Experience />
+
+        {/* 8. BEYOND THE CODE: interests and fun fact */}
         <Interests />
 
         {/* 8. CONTACT */}

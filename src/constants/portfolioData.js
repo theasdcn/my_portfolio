@@ -4,8 +4,8 @@ export const NAV_LINKS = [
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" }
 ];
 
@@ -149,6 +149,7 @@ export const EXPERIENCE_DATA = [
     id: 1,
     role: "Software Developer Intern",
     company: "GHD",
+    logo: "/assets/ghd_logo.svg",
     type: "Internship",
     status: "Current Role",
     period: "December 2026 – Present",

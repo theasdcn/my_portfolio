@@ -21,8 +21,17 @@ export function Experience() {
 
               <div className="exp-card-top">
                 <div className="exp-identity-group">
-                  <div className="exp-company-monogram" aria-hidden="true">
-                    {exp.company}
+                  <div className={`exp-company-monogram${exp.logo ? ' has-logo' : ''}`}>
+                    {exp.logo ? (
+                      <img
+                        src={exp.logo}
+                        alt={`${exp.company} logo`}
+                        className="exp-company-logo-img"
+                        draggable={false}
+                      />
+                    ) : (
+                      exp.company
+                    )}
                   </div>
                   <div className="exp-title-block">
                     <span className="exp-type-eyebrow">

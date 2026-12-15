@@ -7068,14 +7068,28 @@ button:focus-visible,
 
 
 /* ==========================================================================
-   EXPERIENCE & INTERNSHIP SECTION (LUXURY EDITORIAL)
+   EXPERIENCE & INTERNSHIP SECTION (LUXURY BURGUNDY EDITORIAL)
    ========================================================================== */
 .experience-section {
-  padding: 5.5rem 2.5rem 6rem;
-  background: linear-gradient(180deg, rgba(251, 244, 236, 0.72) 0%, rgba(246, 236, 224, 0.85) 100%);
-  border-top: 1px solid rgba(197, 160, 89, 0.25);
-  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+  padding: 6.5rem 2.5rem;
+  background: linear-gradient(180deg, #38080f 0%, #24050a 100%);
+  color: var(--text-cream);
+  border-top: 1px solid rgba(197, 160, 89, 0.3);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
   position: relative;
+}
+
+.experience-section .section-header-retro {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.experience-section .section-header-retro::after {
+  background: #38080f;
+  color: var(--accent-gold);
+}
+
+.experience-section .section-title-serif {
+  color: var(--text-cream);
 }
 
 .experience-container {
@@ -7095,10 +7109,8 @@ button:focus-visible,
   color: var(--text-dark);
   padding: 2.5rem 2.75rem;
   border-radius: 12px;
-  border: 1px solid rgba(197, 160, 89, 0.42);
-  box-shadow:
-    0 16px 38px -8px rgba(32, 4, 8, 0.08),
-    0 4px 12px -2px rgba(32, 4, 8, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
   transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1),
     box-shadow 0.35s cubic-bezier(0.165, 0.84, 0.44, 1),
     border-color 0.35s ease;
@@ -7106,11 +7118,9 @@ button:focus-visible,
 }
 
 .exp-editorial-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(184, 29, 54, 0.45);
-  box-shadow:
-    0 24px 48px -10px rgba(32, 4, 8, 0.14),
-    0 0 20px rgba(197, 160, 89, 0.15);
+  transform: translateY(-5px);
+  border-color: rgba(197, 160, 89, 0.75);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.45);
 }
 
 .exp-card-top {
@@ -7129,8 +7139,8 @@ button:focus-visible,
 }
 
 .exp-company-monogram {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: 12px;
   background: linear-gradient(135deg, #38080f 0%, #5a121e 100%);
   border: 1.5px solid var(--accent-gold);
@@ -7144,6 +7154,20 @@ button:focus-visible,
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 8px 20px rgba(56, 8, 15, 0.22);
+}
+
+.exp-company-monogram.has-logo {
+  background: #ffffff;
+  border: 1.5px solid rgba(197, 160, 89, 0.55);
+  padding: 0.48rem;
+  box-shadow: 0 8px 20px rgba(32, 4, 8, 0.12);
+}
+
+.exp-company-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .exp-title-block {
@@ -7285,9 +7309,18 @@ button:focus-visible,
 
 /* Dark Mode for Experience Section */
 [data-theme="dark"] .experience-section {
-  background: rgba(24, 7, 13, 0.5);
-  border-top-color: var(--d-border);
-  border-bottom-color: var(--d-border);
+  background: linear-gradient(180deg, rgba(32, 9, 16, 0.84) 0%, rgba(16, 5, 9, 0.9) 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+[data-theme="dark"] .experience-section .section-header-retro::after {
+  background: transparent;
+}
+
+[data-theme="dark"] .exp-company-monogram.has-logo {
+  background: #fffaf5;
+  border-color: rgba(226, 187, 110, 0.5);
 }
 
 [data-theme="dark"] .exp-editorial-card {
