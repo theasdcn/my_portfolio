@@ -25,10 +25,6 @@ export function Hero3D() {
               <MapPin size={15} />
               <span>{DESIGNER_INFO.location}</span>
             </div>
-            <div className="hero-status-pill">
-              <span className="hero-pulse-dot" />
-              <span>AVAILABLE FOR OPPORTUNITIES</span>
-            </div>
           </div>
 
           {/* Hero Elegant Action Buttons */}
