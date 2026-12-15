@@ -155,10 +155,10 @@ export const EXPERIENCE_DATA = [
     period: "December 2026 – Present",
     location: "Philippines",
     summary:
-      "Contributing to software development initiatives as a Software Developer Intern at GHD, collaborating with engineering teams to design, build, test, and maintain reliable software solutions.",
+      "Contributing to software development initiatives as a Software Developer Intern at GHD, collaborating with developers to design, build, test, and maintain reliable software solutions.",
     highlights: [
-      "Collaborating with cross-functional engineering teams on real-world software development deliverables",
-      "Building, debugging, and maintaining application features following clean code and engineering best practices",
+      "Collaborating with fellow developers on real-world software development deliverables",
+      "Building, debugging, and maintaining application features following clean code and development best practices",
       "Participating in code reviews, agile workflows, and technical documentation"
     ],
     skills: ["Software Development", "Web Development", "Agile Workflows", "Git & Collaboration", "Problem Solving"]
