@@ -174,12 +174,12 @@ export const LEADERSHIP_DATA = [
     type: "Leadership",
     period: "2026",
     summary:
-      "Led end-to-end project planning, timeline management, and team coordination for SAVR, a web and mobile food donation management system developed for the Philippine FoodBank Foundation Inc.",
+      "Led project planning, timelines, and team coordination for SAVR, a web and mobile food donation platform for the Philippine FoodBank Foundation Inc.",
     highlights: [
-      "Managed sprint schedules, deliverables, and task coordination across web and mobile developers",
-      "Oversaw project documentation, stakeholder alignment, and capstone presentation milestones"
+      "Managed schedules, tasks, and deliverables across web and mobile developers",
+      "Oversaw capstone documentation and stakeholder alignment"
     ],
-    skills: ["Project Management", "Team Leadership", "Agile Planning", "Stakeholder Coordination"]
+    skills: ["Project Management", "Team Leadership", "Agile Planning"]
   },
   {
     id: 2,
@@ -189,12 +189,12 @@ export const LEADERSHIP_DATA = [
     type: "Leadership",
     period: "2026",
     summary:
-      "Served as part of the Secretariat Committee for TICaP 2026 (Technology Innovation in Capstone Project), supporting official documentation, communications, and event operations.",
+      "Handled official paperwork, letters, and administrative records for TICaP 2026.",
     highlights: [
-      "Handled official event records, schedules, correspondence, and committee documentation",
-      "Coordinated across organizing teams, faculty, and participating groups for smooth program execution"
+      "Prepared and organized official documents, letters, and meeting minutes",
+      "Maintained accurate records, forms, and compliance paperwork"
     ],
-    skills: ["Event Coordination", "Documentation", "Communication", "Organizational Leadership"]
+    skills: ["Documentation", "Paperwork & Records", "Administrative Support"]
   }
 ];
 
