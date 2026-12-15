@@ -2,7 +2,7 @@ import React from 'react';
 import { ExternalLink, Eye } from 'lucide-react';
 import { playCameraShutter, playVinylClick } from '../utils/soundEffects';
 
-export function ProjectCard3D({ project, onSelectProject }) {
+export function ProjectCard3D({ project, delayClass = '', onSelectProject }) {
   const handleClick = () => {
     playCameraShutter();
     onSelectProject(project);
@@ -26,7 +26,7 @@ export function ProjectCard3D({ project, onSelectProject }) {
 
   return (
     <div
-      className="project-polaroid-card group cursor-pointer tilt-card-3d reveal-3d-card"
+      className={`project-polaroid-card group cursor-pointer tilt-card-3d reveal-3d-card${delayClass ? ` ${delayClass}` : ''}`}
       role="button"
       tabIndex={0}
       aria-label={`View details for ${project.title}`}

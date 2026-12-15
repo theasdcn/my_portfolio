@@ -1,23 +1,24 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowLeft, 
-  Award, 
-  ShieldCheck, 
-  Sparkles, 
-  CheckCircle2, 
-  Layers, 
+import {
+  ArrowLeft,
+  Award,
+  ShieldCheck,
+  Sparkles,
+  CheckCircle2,
   BookOpen,
-  Terminal,
   Cpu
 } from 'lucide-react';
 import { CERTIFICATIONS_DATA } from '../constants/portfolioData';
+import { useScroll3D } from '../hooks/useScroll3D';
 import { playVinylClick } from '../utils/soundEffects';
 import { CertificateModal } from '../components/CertificateModal';
 import { CertificateCard } from '../components/CertificateCard';
 
 export function CertificationsScreen({ onBack }) {
   const [previewCert, setPreviewCert] = useState(null);
+
+  // Run the same smooth scroll-reveal engine on the dedicated Certifications page
+  useScroll3D('certifications');
 
   const handleVerify = (cert, e) => {
     e?.stopPropagation();
@@ -34,8 +35,8 @@ export function CertificationsScreen({ onBack }) {
       {/* Top Sticky Header */}
       <header className="cert-page-navbar">
         <div className="cert-page-nav-inner">
-          <button 
-            type="button" 
+          <button
+            type="button"
             className="cert-back-btn"
             onClick={() => {
               playVinylClick();
@@ -51,7 +52,7 @@ export function CertificationsScreen({ onBack }) {
       {/* Main Page Content */}
       <main className="cert-page-main">
         {/* Hero Section */}
-        <section className="cert-page-hero">
+        <section className="cert-page-hero reveal-3d">
           <div className="cert-hero-badge">
             <Sparkles size={14} className="hero-sparkle-icon" />
             <span>OFFICIAL INDUSTRY REGISTRY &bull; {CERTIFICATIONS_DATA.length} VERIFIED CREDENTIALS</span>
@@ -62,15 +63,15 @@ export function CertificationsScreen({ onBack }) {
           </h1>
 
           <p className="cert-page-lead">
-            A comprehensive catalog of accredited digital credentials and webinar certifications awarded by 
-            Microsoft, Certiport (Pearson VUE), Cisco Networking Academy, the Project Management Institute (PMI), 
-            the Linux Professional Institute (LPI), and Ethel Programming Computer Programming Services. Every 
+            A comprehensive catalog of accredited digital credentials and webinar certifications awarded by
+            Microsoft, Certiport (Pearson VUE), Cisco Networking Academy, the Project Management Institute (PMI),
+            the Linux Professional Institute (LPI), and Ethel Programming Computer Programming Services. Every
             credential is cryptographically verified or registered with official certificate issuance metadata.
           </p>
 
           {/* Quick Metrics Cards */}
           <div className="cert-stats-banner">
-            <div className="cert-stat-card">
+            <div className="cert-stat-card reveal-3d-card delay-1">
               <div className="stat-icon-wrap gold">
                 <Award size={20} />
               </div>
@@ -80,7 +81,7 @@ export function CertificationsScreen({ onBack }) {
               </div>
             </div>
 
-            <div className="cert-stat-card">
+            <div className="cert-stat-card reveal-3d-card delay-2">
               <div className="stat-icon-wrap green">
                 <ShieldCheck size={20} />
               </div>
@@ -90,7 +91,7 @@ export function CertificationsScreen({ onBack }) {
               </div>
             </div>
 
-            <div className="cert-stat-card">
+            <div className="cert-stat-card reveal-3d-card delay-3">
               <div className="stat-icon-wrap blue">
                 <Cpu size={20} />
               </div>
@@ -100,7 +101,7 @@ export function CertificationsScreen({ onBack }) {
               </div>
             </div>
 
-            <div className="cert-stat-card">
+            <div className="cert-stat-card reveal-3d-card delay-4">
               <div className="stat-icon-wrap orange">
                 <BookOpen size={20} />
               </div>
@@ -113,22 +114,20 @@ export function CertificationsScreen({ onBack }) {
         </section>
 
         {/* Certification Cards Grid */}
-        <motion.div layout className="cert-page-cards-grid">
-          <AnimatePresence mode="popLayout">
-            {CERTIFICATIONS_DATA.map((cert, idx) => (
-              <CertificateCard
-                key={cert.id}
-                cert={cert}
-                delay={idx * 0.05}
-                reveal={false}
-                onVerify={handleVerify}
-              />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="cert-page-cards-grid">
+          {CERTIFICATIONS_DATA.map((cert, idx) => (
+            <CertificateCard
+              key={cert.id}
+              cert={cert}
+              delay={(idx % 2) * 0.08}
+              reveal={true}
+              onVerify={handleVerify}
+            />
+          ))}
+        </div>
 
         {/* Official Registry Accreditation Notice */}
-        <section className="cert-accreditation-notice">
+        <section className="cert-accreditation-notice reveal-3d">
           <div className="notice-inner">
             <div className="notice-icon-col">
               <div className="notice-emblem">
@@ -150,7 +149,7 @@ export function CertificationsScreen({ onBack }) {
         </section>
 
         {/* Bottom Navigation Strip */}
-        <div className="cert-page-bottom-actions">
+        <div className="cert-page-bottom-actions reveal-3d">
           <button
             type="button"
             className="cert-bottom-back-btn"
@@ -166,9 +165,9 @@ export function CertificationsScreen({ onBack }) {
       </main>
 
       {/* Certificate Preview Modal */}
-      <CertificateModal 
-        certificate={previewCert} 
-        onClose={() => setPreviewCert(null)} 
+      <CertificateModal
+        certificate={previewCert}
+        onClose={() => setPreviewCert(null)}
       />
     </div>
   );

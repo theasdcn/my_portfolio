@@ -1310,27 +1310,29 @@ div[id] {
 .reveal-3d-card {
   opacity: 0;
   will-change: transform, opacity;
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
 }
 
 .reveal-3d {
-  transform: perspective(1000px) rotateX(10deg) translateY(38px);
+  transform: translateY(26px);
 }
 
 .reveal-3d-left {
-  transform: perspective(1000px) rotateY(-8deg) translateX(-38px);
+  transform: translateX(-28px);
 }
 
 .reveal-3d-right {
-  transform: perspective(1000px) rotateY(8deg) translateX(38px);
+  transform: translateX(28px);
 }
 
 .reveal-3d-card {
-  transform: perspective(1000px) translateY(32px) scale(0.96);
+  transform: translateY(24px) scale(0.975);
 }
 
 .reveal-3d-scale {
-  transform: perspective(1000px) scale(0.9) translateY(28px);
+  transform: scale(0.94) translateY(20px);
 }
 
 .reveal-3d.is-visible,
@@ -1339,52 +1341,31 @@ div[id] {
 .reveal-3d-card.is-visible,
 .reveal-3d-scale.is-visible {
   opacity: 1;
-  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateX(0) translateY(0) scale(1);
-}
-
-/* Directional 3D Entrance: When scrolling UP, elements enter gracefully from above */
-html[data-scroll-dir="up"] .reveal-3d:not(.is-visible) {
-  transform: perspective(1000px) rotateX(-8deg) translateY(-32px);
-}
-
-html[data-scroll-dir="up"] .reveal-3d-left:not(.is-visible) {
-  transform: perspective(1000px) rotateY(8deg) translateX(-32px);
-}
-
-html[data-scroll-dir="up"] .reveal-3d-right:not(.is-visible) {
-  transform: perspective(1000px) rotateY(-8deg) translateX(32px);
-}
-
-html[data-scroll-dir="up"] .reveal-3d-card:not(.is-visible) {
-  transform: perspective(1000px) translateY(-28px) scale(0.96);
-}
-
-html[data-scroll-dir="up"] .reveal-3d-scale:not(.is-visible) {
-  transform: perspective(1000px) scale(0.92) translateY(-24px);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .delay-1 {
-  transition-delay: 0.1s;
+  --reveal-delay: 0.07s;
 }
 
 .delay-2 {
-  transition-delay: 0.18s;
+  --reveal-delay: 0.14s;
 }
 
 .delay-3 {
-  transition-delay: 0.26s;
+  --reveal-delay: 0.21s;
 }
 
 .delay-4 {
-  transition-delay: 0.34s;
+  --reveal-delay: 0.28s;
 }
 
 .delay-5 {
-  transition-delay: 0.42s;
+  --reveal-delay: 0.35s;
 }
 
 .delay-6 {
-  transition-delay: 0.5s;
+  --reveal-delay: 0.42s;
 }
 
 /* ==========================================================================
@@ -7511,5 +7492,85 @@ button:focus-visible,
   .leadership-card-top {
     flex-direction: column;
     gap: 0.75rem;
+  }
+}
+
+
+/* ==========================================================================
+   UNIFIED ANIMATION & PAGE TRANSITION OVERRIDES (HIGHEST CASCADE PRIORITY)
+   Ensures card-specific transition rules never break scroll reveals or add
+   sluggish stagger delays to hover / 3D mouse tilt.
+   ========================================================================== */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition-wrapper {
+  animation: pageFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Entrance phase: guaranteed smooth opacity + transform reveal on every card */
+.reveal-3d:not(.reveal-done),
+.reveal-3d-left:not(.reveal-done),
+.reveal-3d-right:not(.reveal-done),
+.reveal-3d-scale:not(.reveal-done),
+.reveal-3d-card:not(.reveal-done) {
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Settled phase: zero stagger delay so hover and tilt respond immediately */
+.reveal-3d.reveal-done,
+.reveal-3d-left.reveal-done,
+.reveal-3d-right.reveal-done,
+.reveal-3d-scale.reveal-done,
+.reveal-3d-card.reveal-done {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.3s ease;
+  transition-delay: 0s !important;
+  will-change: auto;
+}
+
+/* Active pointer tilt: crisp, responsive tracking without jitter */
+.is-tilting {
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease !important;
+  transition-delay: 0s !important;
+  will-change: transform;
+}
+
+.tilt-sheen-layer {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-wrapper {
+    animation: none;
+  }
+
+  .reveal-3d,
+  .reveal-3d-left,
+  .reveal-3d-right,
+  .reveal-3d-scale,
+  .reveal-3d-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

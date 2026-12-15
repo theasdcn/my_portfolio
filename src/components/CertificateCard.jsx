@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { ExternalLink, Award, Sparkles, ShieldCheck } from 'lucide-react';
 
 /**
@@ -7,59 +6,62 @@ import { ExternalLink, Award, Sparkles, ShieldCheck } from 'lucide-react';
  * so the two always look and behave the same. Change it here, not in either screen.
  *
  * delay:  entrance animation delay in seconds.
- * reveal: adds the scroll-reveal class used on the home page. Pages that don't
- *         run the scroll-reveal hook (the View all page) pass reveal={false}.
+ * reveal: adds the scroll-reveal class driven by useScroll3D.
  */
 export function CertificateCard({ cert, delay = 0, reveal = true, onVerify }) {
   const cardRef = useRef(null);
-  const [sheenStyle, setSheenStyle] = useState({
-    opacity: 0,
-    transform: 'perspective(900px) rotateX(0deg) rotateY(0deg)'
-  });
+  const frameRef = useRef(null);
+  const [isHovering, setIsHovering] = useState(false);
+  const [tiltTransform, setTiltTransform] = useState('');
+  const [sheenStyle, setSheenStyle] = useState({ opacity: 0, background: undefined });
 
   const isBronze = cert.sealType === 'bronze';
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
+    if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -6.5;
-    const rotateY = ((x - centerX) / centerX) * 6.5;
+    const rotateX = ((y - centerY) / centerY) * -4.5;
+    const rotateY = ((x - centerX) / centerX) * 4.5;
     const percentX = (x / rect.width) * 100;
     const percentY = (y / rect.height) * 100;
 
-    setSheenStyle({
-      opacity: 1,
-      transform: `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`,
-      background: `radial-gradient(circle 220px at ${percentX.toFixed(1)}% ${percentY.toFixed(1)}%, rgba(255, 235, 180, 0.38) 0%, rgba(255, 255, 255, 0.12) 40%, transparent 70%)`
+    if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    frameRef.current = requestAnimationFrame(() => {
+      setIsHovering(true);
+      setTiltTransform(
+        `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`
+      );
+      setSheenStyle({
+        opacity: 1,
+        background: `radial-gradient(circle 220px at ${percentX.toFixed(1)}% ${percentY.toFixed(1)}%, rgba(255, 235, 180, 0.34) 0%, rgba(255, 255, 255, 0.1) 42%, transparent 72%)`
+      });
     });
   };
 
   const handleMouseLeave = () => {
-    setSheenStyle({
-      opacity: 0,
-      transform: 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)'
-    });
+    if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    setIsHovering(false);
+    setTiltTransform('');
+    setSheenStyle({ opacity: 0, background: undefined });
+  };
+
+  const cardStyle = {
+    ...(delay ? { '--reveal-delay': `${delay}s` } : {}),
+    ...(tiltTransform ? { transform: tiltTransform } : {})
   };
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 35, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 25, scale: 0.95 }}
-      transition={{ 
-        duration: 0.45, 
-        delay,
-        ease: [0.16, 1, 0.3, 1] 
-      }}
+    <div
       ref={cardRef}
-      className={`cert-luxury-card${reveal ? ' reveal-3d-card' : ''}`}
-      style={{ transform: sheenStyle.transform }}
+      className={`cert-luxury-card${reveal ? ' reveal-3d-card' : ''}${isHovering ? ' is-tilting' : ''}`}
+      style={cardStyle}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={(e) => onVerify(cert, e)}
@@ -67,22 +69,24 @@ export function CertificateCard({ cert, delay = 0, reveal = true, onVerify }) {
       tabIndex={0}
       aria-label={`Verify official credential: ${cert.title}`}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') onVerify(cert, e);
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onVerify(cert, e);
+        }
       }}
     >
       {/* Dynamic Specular Sheen Layer that tracks mouse */}
-      <div 
+      <div
         className="tilt-sheen-layer"
         style={{
           opacity: sheenStyle.opacity,
-          background: sheenStyle.background || undefined,
-          transition: sheenStyle.opacity === 0 ? 'opacity 0.4s ease, transform 0.4s ease' : 'none'
+          background: sheenStyle.background || undefined
         }}
       />
 
       {/* Decorative Gold Ambient Aura */}
-      <div 
-        className="cert-card-glow-bg" 
+      <div
+        className="cert-card-glow-bg"
         style={{ '--glow-color': cert.badgeColor || '#049FD9' }}
       />
 
@@ -123,7 +127,7 @@ export function CertificateCard({ cert, delay = 0, reveal = true, onVerify }) {
           </div>
 
           <h3 className="cert-title-serif">{cert.title}</h3>
-          
+
           <p className="cert-description-text">{cert.description}</p>
 
           {/* Competency & Skill Chips */}
@@ -169,6 +173,6 @@ export function CertificateCard({ cert, delay = 0, reveal = true, onVerify }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

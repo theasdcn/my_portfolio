@@ -68,7 +68,7 @@ export function ContactSection() {
       <div className="clean-contact-container">
 
         {/* LEFT COLUMN: Exactly matching user reference */}
-        <div className="clean-contact-intro">
+        <div className="clean-contact-intro reveal-3d-left">
           <span className="contact-eyebrow-italic">Contact</span>
           <h2 className="contact-headline-serif">Let's work together.</h2>
           <div className="contact-red-accent-line" />
@@ -111,7 +111,7 @@ export function ContactSection() {
         </div>
 
         {/* RIGHT COLUMN: Minimal underline inputs & pill button */}
-        <div className="clean-contact-form-wrapper">
+        <div className="clean-contact-form-wrapper reveal-3d-right">
           {activationNotice ? (
             <div className="clean-form-notice animate-fadeIn" role="status">
               <h4 className="clean-form-notice-title">Your message hasn't been sent yet</h4>

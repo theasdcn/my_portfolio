@@ -73,7 +73,7 @@ export function Skills() {
     <section className="tech-stack-section" id="skills">
       <div className="tech-stack-container" ref={containerRef}>
         {/* Luxury Velvet Cabernet Workspace Card */}
-        <div className="tech-stack-card">
+        <div className="tech-stack-card reveal-3d">
           {/* Header Row: Red Layer Icon + "Tech Stack" Title + Interactive Control */}
           <div className="tech-stack-header">
             <div className="tech-stack-title-group">
@@ -106,14 +106,14 @@ export function Skills() {
                         dragConstraints={containerRef}
                         dragElastic={0.2}
                         dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
-                        initial={{ opacity: 0, y: 15 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: 0.1 }}
                         transition={{
                           type: 'spring',
-                          stiffness: 280,
-                          damping: 20,
-                          delay: (groupIdx * 0.08) + (itemIdx * 0.03)
+                          stiffness: 300,
+                          damping: 24,
+                          delay: Math.min((groupIdx * 0.05) + (itemIdx * 0.02), 0.35)
                         }}
                         whileHover={{
                           scale: 1.05,

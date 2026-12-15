@@ -2,149 +2,207 @@ import { useEffect } from 'react';
 
 /**
  * useScroll3D
- * Provides:
- * 1. IntersectionObserver-based 3D perspective reveals on scroll (.reveal-3d, .reveal-3d-left, .reveal-3d-right, .reveal-3d-flip, .reveal-3d-scale, .reveal-3d-card)
- * 2. Continuous 3D scroll parallax on elements with data-parallax (e.g. hero polaroids, filmstrip, quote card)
- * 3. Interactive 3D mouse tilt with specular sheen on cards (.tilt-card-3d, .project-polaroid-card, .edu-paper-card, .cert-card-paper, .stat-paper-card)
+ * Unified, conflict-free animation engine for all screens:
+ * 1. Smooth once-only IntersectionObserver scroll reveals (.reveal-3d, .reveal-3d-left, .reveal-3d-right, .reveal-3d-scale, .reveal-3d-card)
+ *    - Marks elements `.is-visible` when entering viewport and `.reveal-done` once entrance settles so hover/tilt have zero delay.
+ * 2. Smooth, clamped scroll parallax on `[data-parallax-speed]` elements.
+ * 3. Refined 3D cursor tilt + specular sheen on `.tilt-card-3d` cards (fine-pointer devices only, respects prefers-reduced-motion).
  */
-export function useScroll3D() {
+export function useScroll3D(depsKey = 'default') {
   useEffect(() => {
-    // ----------------------------------------------------
-    // 1. Intersection Observer for 3D Scroll Reveal (Bidirectional: Up & Down)
-    // ----------------------------------------------------
-    const revealSelector = '.reveal-3d, .reveal-3d-left, .reveal-3d-right, .reveal-3d-flip, .reveal-3d-scale, .reveal-3d-card';
-    const revealElements = document.querySelectorAll(revealSelector);
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '10px 0px 10px 0px',
-      threshold: 0.06
+    const revealSelector =
+      '.reveal-3d, .reveal-3d-left, .reveal-3d-right, .reveal-3d-scale, .reveal-3d-card';
+    const revealElements = Array.from(document.querySelectorAll(revealSelector));
+    const timers = [];
+
+    const markVisible = (el, immediate = false) => {
+      if (el.classList.contains('is-visible')) return;
+      el.classList.add('is-visible');
+
+      if (immediate || prefersReducedMotion) {
+        el.classList.add('reveal-done');
+        return;
+      }
+
+      const t = window.setTimeout(() => {
+        el.classList.add('reveal-done');
+      }, 900);
+      timers.push(t);
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-        } else {
-          // When element scrolls completely offscreen, reset so it animates again when scrolling back
-          const rect = entry.target.getBoundingClientRect();
-          if (rect.bottom < -50 || rect.top > window.innerHeight + 50) {
-            entry.target.classList.remove('is-visible');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealElements.forEach((el) => markVisible(el, true));
+      return () => {
+        timers.forEach((t) => window.clearTimeout(t));
+      };
+    }
+
+    // ----------------------------------------------------
+    // 1. Reliable Once-Only Scroll Reveal Observer
+    // ----------------------------------------------------
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            markVisible(entry.target);
+            observer.unobserve(entry.target);
           }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -36px 0px',
+        threshold: 0.01
+      }
+    );
+
+    const checkVisibleInViewport = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealElements.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh - 12 && rect.bottom > 0) {
+          markVisible(el);
+          observer.unobserve(el);
         }
       });
-    }, observerOptions);
+    };
 
     revealElements.forEach((el) => {
-      observer.observe(el);
-      // Immediately reveal if element is already within viewport on load
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add('is-visible');
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < vh && rect.bottom > 0) {
+        // Trigger on next animation frame so above-the-fold elements still enter smoothly
+        requestAnimationFrame(() => markVisible(el));
+      } else {
+        observer.observe(el);
       }
     });
 
+    // Safety check after hash jumps or fast scrolls
+    const onScrollRevealCheck = () => {
+      checkVisibleInViewport();
+    };
+
     // ----------------------------------------------------
-    // 2. Smooth Continuous 3D Scroll Parallax & Direction Tracking
+    // 2. Smooth Clamped Scroll Parallax
     // ----------------------------------------------------
     let ticking = false;
-    let lastScrollY = window.scrollY;
-    document.documentElement.setAttribute('data-scroll-dir', 'down');
-    const parallaxItems = document.querySelectorAll('[data-parallax-speed]');
+    const parallaxItems = Array.from(document.querySelectorAll('[data-parallax-speed]'));
 
     const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          const delta = scrollY - lastScrollY;
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+        const vh = window.innerHeight;
 
-          // Detect scroll direction (up vs down)
-          if (Math.abs(delta) > 2) {
-            const dir = delta > 0 ? 'down' : 'up';
-            document.documentElement.setAttribute('data-scroll-dir', dir);
-            lastScrollY = scrollY;
-          }
+        parallaxItems.forEach((el) => {
+          const speed = parseFloat(el.getAttribute('data-parallax-speed') || '0.1');
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) return;
 
-          // Parallax for marked elements
-          parallaxItems.forEach((el) => {
-            const speed = parseFloat(el.getAttribute('data-parallax-speed') || '0.1');
-            const rect = el.getBoundingClientRect();
-            const offsetFromCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-            const translateY = offsetFromCenter * speed;
-            const rotateX = offsetFromCenter * 0.015 * (speed > 0 ? 1 : -1);
-            
-            el.style.setProperty('--parallax-y', `${translateY}px`);
-            el.style.setProperty('--parallax-rot-x', `${rotateX}deg`);
-          });
+          const offsetFromCenter = rect.top + rect.height / 2 - vh / 2;
+          const rawTranslateY = offsetFromCenter * speed;
+          const translateY = Math.max(-42, Math.min(42, rawTranslateY));
+          const rotateX = Math.max(-4, Math.min(4, offsetFromCenter * 0.01 * (speed > 0 ? 1 : -1)));
 
-          // Global scroll progress for 3D background depth
-          document.documentElement.style.setProperty('--global-scroll-y', `${scrollY}px`);
-
-          ticking = false;
+          el.style.setProperty('--parallax-y', `${translateY.toFixed(1)}px`);
+          el.style.setProperty('--parallax-rot-x', `${rotateX.toFixed(2)}deg`);
         });
-        ticking = true;
-      }
+
+        document.documentElement.style.setProperty('--global-scroll-y', `${scrollY}px`);
+        onScrollRevealCheck();
+        ticking = false;
+      });
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // initial tick
+    onScroll();
 
     // ----------------------------------------------------
-    // 3. Interactive 3D Cursor Tilt for Cards
+    // 3. Refined 3D Cursor Tilt (Fine-Pointer Desktop Only)
     // ----------------------------------------------------
-    const tiltCards = document.querySelectorAll('.tilt-card-3d, .project-polaroid-card, .edu-paper-card, .cert-card-paper, .stat-paper-card');
+    const supportsHover =
+      window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
     const cleanups = [];
+    if (supportsHover) {
+      const tiltCards = document.querySelectorAll(
+        '.tilt-card-3d, .project-polaroid-card, .edu-paper-card, .stat-paper-card'
+      );
 
-    tiltCards.forEach((card) => {
-      let frameId = null;
+      tiltCards.forEach((card) => {
+        let frameId = null;
 
-      const onMouseMove = (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
+        const onMouseEnter = () => {
+          card.classList.add('is-tilting');
+        };
 
-        const rotateX = ((y - centerY) / centerY) * -10;
-        const rotateY = ((x - centerX) / centerX) * 10;
+        const onMouseMove = (e) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
 
-        frameId = requestAnimationFrame(() => {
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(12px)`;
-          
-          // Specular light sheen
-          const sheen = card.querySelector('.tilt-sheen-layer');
-          if (sheen) {
-            const px = (x / rect.width) * 100;
-            const py = (y / rect.height) * 100;
-            sheen.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255, 255, 255, 0.22), transparent 60%)`;
-          }
-        });
-      };
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
 
-      const onMouseLeave = () => {
-        if (frameId) cancelAnimationFrame(frameId);
-        frameId = requestAnimationFrame(() => {
+          // Keep wide editorial cards subtle and medium cards lively
+          const maxTilt = rect.width > 650 ? 2.8 : rect.width > 420 ? 4.5 : 6;
+          const rotateX = ((y - centerY) / centerY) * -maxTilt;
+          const rotateY = ((x - centerX) / centerX) * maxTilt;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+
+          if (frameId) cancelAnimationFrame(frameId);
+          frameId = requestAnimationFrame(() => {
+            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+            const sheen = card.querySelector('.tilt-sheen-layer');
+            if (sheen) {
+              sheen.style.opacity = '1';
+              sheen.style.background = `radial-gradient(circle 240px at ${px.toFixed(1)}% ${py.toFixed(1)}%, rgba(255, 240, 200, 0.22), transparent 65%)`;
+            }
+          });
+        };
+
+        const onMouseLeave = () => {
+          if (frameId) cancelAnimationFrame(frameId);
+          frameId = requestAnimationFrame(() => {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+            const sheen = card.querySelector('.tilt-sheen-layer');
+            if (sheen) {
+              sheen.style.opacity = '0';
+            }
+          });
+        };
+
+        card.addEventListener('mouseenter', onMouseEnter);
+        card.addEventListener('mousemove', onMouseMove);
+        card.addEventListener('mouseleave', onMouseLeave);
+
+        cleanups.push(() => {
+          card.removeEventListener('mouseenter', onMouseEnter);
+          card.removeEventListener('mousemove', onMouseMove);
+          card.removeEventListener('mouseleave', onMouseLeave);
+          if (frameId) cancelAnimationFrame(frameId);
+          card.classList.remove('is-tilting');
           card.style.transform = '';
-          const sheen = card.querySelector('.tilt-sheen-layer');
-          if (sheen) sheen.style.background = 'transparent';
         });
-      };
-
-      card.addEventListener('mousemove', onMouseMove);
-      card.addEventListener('mouseleave', onMouseLeave);
-
-      cleanups.push(() => {
-        card.removeEventListener('mousemove', onMouseMove);
-        card.removeEventListener('mouseleave', onMouseLeave);
-        if (frameId) cancelAnimationFrame(frameId);
       });
-    });
+    }
 
-    // Cleanup on unmount
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', onScroll);
+      timers.forEach((t) => window.clearTimeout(t));
       cleanups.forEach((fn) => fn());
     };
-  }, []);
+  }, [depsKey]);
 }

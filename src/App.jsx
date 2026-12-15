@@ -11,11 +11,19 @@ export default function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.hash.startsWith('#/certifications')) {
+      const hash = window.location.hash;
+      if (hash.startsWith('#/certifications')) {
         setCurrentRoute('certifications');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         setCurrentRoute('home');
+        if (hash && hash.startsWith('#') && !hash.startsWith('#/')) {
+          const targetId = hash.slice(1);
+          requestAnimationFrame(() => {
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          });
+        }
       }
     };
 
@@ -36,11 +44,13 @@ export default function App() {
       {/* Background Starry Night (Very small real stars in dark mode only) */}
       <StarField />
 
-      {currentRoute === 'certifications' ? (
-        <CertificationsScreen onBack={() => navigateToHome('#certifications')} />
-      ) : (
-        <HomeScreen onNavigateToCertifications={navigateToCertifications} />
-      )}
+      <div key={currentRoute} className="page-transition-wrapper">
+        {currentRoute === 'certifications' ? (
+          <CertificationsScreen onBack={() => navigateToHome('#certifications')} />
+        ) : (
+          <HomeScreen onNavigateToCertifications={navigateToCertifications} />
+        )}
+      </div>
     </ThemeProvider>
   );
 }

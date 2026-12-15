@@ -48,7 +48,7 @@ export function Certifications({ onViewAll }) {
             <CertificateCard
               key={cert.id}
               cert={cert}
-              delay={idx >= INITIAL_VISIBLE_COUNT ? (idx - INITIAL_VISIBLE_COUNT) * 0.08 : 0}
+              delay={(idx % 2) * 0.1}
               onVerify={handleVerify}
             />
           ))}
