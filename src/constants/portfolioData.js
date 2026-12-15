@@ -165,6 +165,39 @@ export const EXPERIENCE_DATA = [
   }
 ];
 
+export const LEADERSHIP_DATA = [
+  {
+    id: 1,
+    role: "Capstone Project Manager",
+    organization: "FEU Institute of Technology",
+    context: "SAVR Capstone Project",
+    type: "Leadership",
+    period: "2026",
+    summary:
+      "Led end-to-end project planning, timeline management, and team coordination for SAVR, a web and mobile food donation management system developed for the Philippine FoodBank Foundation Inc.",
+    highlights: [
+      "Managed sprint schedules, deliverables, and task coordination across web and mobile developers",
+      "Oversaw project documentation, stakeholder alignment, and capstone presentation milestones"
+    ],
+    skills: ["Project Management", "Team Leadership", "Agile Planning", "Stakeholder Coordination"]
+  },
+  {
+    id: 2,
+    role: "Secretariat",
+    organization: "TICaP 2026",
+    context: "FEU Institute of Technology",
+    type: "Leadership",
+    period: "2026",
+    summary:
+      "Served as part of the Secretariat Committee for TICaP 2026 (Technology Innovation in Capstone Project), supporting official documentation, communications, and event operations.",
+    highlights: [
+      "Handled official event records, schedules, correspondence, and committee documentation",
+      "Coordinated across organizing teams, faculty, and participating groups for smooth program execution"
+    ],
+    skills: ["Event Coordination", "Documentation", "Communication", "Organizational Leadership"]
+  }
+];
+
 export const EDUCATION_DATA = [
   {
     id: 1,

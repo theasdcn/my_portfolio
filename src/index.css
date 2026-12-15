@@ -7406,3 +7406,110 @@ button:focus-visible,
     font-size: 1.4rem;
   }
 }
+
+
+/* Leadership Subsection inside Experience */
+.leadership-subsection {
+  margin-top: 3rem;
+}
+
+.leadership-subheading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.leadership-subheading-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-cherry);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+}
+
+.leadership-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem 2.15rem;
+  box-sizing: border-box;
+}
+
+.leadership-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.24);
+}
+
+.leadership-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.leadership-role-serif {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: var(--text-burgundy);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.leadership-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.leadership-summary-p {
+  margin: 1.1rem 0 1rem;
+  font-size: 0.93rem;
+}
+
+.leadership-highlights-list {
+  margin-bottom: 1.25rem;
+}
+
+[data-theme="dark"] .leadership-subheading-eyebrow {
+  color: #ff607b;
+}
+
+[data-theme="dark"] .leadership-card-top {
+  border-color: rgba(226, 187, 110, 0.18);
+}
+
+[data-theme="dark"] .leadership-role-serif {
+  color: #fffdfa;
+}
+
+@media (max-width: 860px) {
+  .leadership-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .leadership-card {
+    padding: 1.65rem 1.4rem;
+  }
+
+  .leadership-card-top {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
