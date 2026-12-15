@@ -38,10 +38,7 @@ export function HomeScreen({ onNavigateToCertifications }) {
         {/* 2. ABOUT ME */}
         <AboutMe />
 
-        {/* 3. EXPERIENCE */}
-        <Experience />
-
-        {/* 4. EDUCATION */}
+        {/* 3. EDUCATION */}
         <Education />
 
         {/* 4. SKILLS */}
@@ -50,7 +47,10 @@ export function HomeScreen({ onNavigateToCertifications }) {
         {/* 5. CERTIFICATIONS */}
         <Certifications onViewAll={onNavigateToCertifications} />
 
-        {/* 6. PROJECTS */}
+        {/* 6. EXPERIENCE */}
+        <Experience />
+
+        {/* 7. PROJECTS */}
         <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
 
         {/* 7. BEYOND THE CODE: interests and fun fact */}

@@ -1,10 +1,10 @@
 export const NAV_LINKS = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About Me" },
-  { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" }
 ];

@@ -7074,6 +7074,7 @@ button:focus-visible,
   padding: 5.5rem 2.5rem 6rem;
   background: linear-gradient(180deg, rgba(251, 244, 236, 0.72) 0%, rgba(246, 236, 224, 0.85) 100%);
   border-top: 1px solid rgba(197, 160, 89, 0.25);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
   position: relative;
 }
 
@@ -7286,6 +7287,7 @@ button:focus-visible,
 [data-theme="dark"] .experience-section {
   background: rgba(24, 7, 13, 0.5);
   border-top-color: var(--d-border);
+  border-bottom-color: var(--d-border);
 }
 
 [data-theme="dark"] .exp-editorial-card {
