@@ -5,8 +5,8 @@ import { DESIGNER_INFO, NAV_LINKS } from '../constants/portfolioData';
 import { ThemeToggle } from './ThemeToggle';
 
 // Split nav links: first half left, second half right of the center logo
-const leftLinks = NAV_LINKS.slice(0, 3); // Hero, About Me, Education
-const rightLinks = NAV_LINKS.slice(3, 7); // Skills, Certifications, Projects, Contact
+const leftLinks = NAV_LINKS.slice(0, 4); // Home, About Me, Experience, Education
+const rightLinks = NAV_LINKS.slice(4, 8); // Skills, Certifications, Projects, Contact
 
 // The stored name is upper case; a brush script reads best in title case.
 const brandName = DESIGNER_INFO.name

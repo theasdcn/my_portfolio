@@ -4,6 +4,7 @@ import { Navbar } from '../components/Navbar';
 import { Hero3D } from '../components/Hero3D';
 import { PressMarquee } from '../components/PressMarquee';
 import { AboutMe } from '../components/AboutMe';
+import { Experience } from '../components/Experience';
 import { Education } from '../components/Education';
 import { Skills } from '../components/Skills';
 import { Certifications } from '../components/Certifications';
@@ -37,7 +38,10 @@ export function HomeScreen({ onNavigateToCertifications }) {
         {/* 2. ABOUT ME */}
         <AboutMe />
 
-        {/* 3. EDUCATION */}
+        {/* 3. EXPERIENCE */}
+        <Experience />
+
+        {/* 4. EDUCATION */}
         <Education />
 
         {/* 4. SKILLS */}

@@ -1,6 +1,7 @@
 export const NAV_LINKS = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About Me" },
+  { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
@@ -140,6 +141,26 @@ export const PROJECTS_DATA = [
       "Single-entrypoint Serverless Routing & Relational Database Architecture (MySQL / SQLite)"
     ],
     roleDetails: "Focused on frontend web development, user interface design, interactive drink and pastry catalog ordering system, dynamic cart calculations, and responsive cross-device layout."
+  }
+];
+
+export const EXPERIENCE_DATA = [
+  {
+    id: 1,
+    role: "Software Developer Intern",
+    company: "GHD",
+    type: "Internship",
+    status: "Current Role",
+    period: "December 2026 – Present",
+    location: "Philippines",
+    summary:
+      "Contributing to software development initiatives as a Software Developer Intern at GHD, collaborating with engineering teams to design, build, test, and maintain reliable software solutions.",
+    highlights: [
+      "Collaborating with cross-functional engineering teams on real-world software development deliverables",
+      "Building, debugging, and maintaining application features following clean code and engineering best practices",
+      "Participating in code reviews, agile workflows, and technical documentation"
+    ],
+    skills: ["Software Development", "Web Development", "Agile Workflows", "Git & Collaboration", "Problem Solving"]
   }
 ];
 
